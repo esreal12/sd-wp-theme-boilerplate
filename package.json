@@ -1,0 +1,16 @@
+{
+  "name": "THEME_SLUG",
+  "version": "THEME_VERSION",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "alpinejs": "^3.14.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0",
+    "sass": "^1.77.0"
+  }
+}

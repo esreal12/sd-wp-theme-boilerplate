@@ -1,0 +1,73 @@
+@use 'sass:math';
+@use 'variables' as v;
+
+// Responsive breakpoint — mobile-first.
+// Usage: @include respond-to('md') { ... }
+@mixin respond-to($breakpoint) {
+  $bp: map-get(v.$breakpoints, $breakpoint);
+
+  @if $bp {
+    @media (min-width: #{$bp}) {
+      @content;
+    }
+  } @else {
+    @warn 'Unknown breakpoint: #{$breakpoint}. Available: #{map-keys(v.$breakpoints)}';
+  }
+}
+
+// Center container with max-width and horizontal padding.
+@mixin container {
+  width: 100%;
+  max-width: v.$container-max;
+  margin-inline: auto;
+  padding-inline: v.$container-padding;
+}
+
+// Visually hidden — accessible to screen readers, invisible to sight.
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+// Fluid typography between two sizes using clamp().
+// Usage: @include fluid-type(1rem, 1.5rem)
+@mixin fluid-type($min, $max, $min-vw: 640px, $max-vw: 1280px) {
+  $min-unitless: math.div($min, 1rem);
+  $max-unitless: math.div($max, 1rem);
+  $min-vw-unitless: math.div($min-vw, 1px);
+  $max-vw-unitless: math.div($max-vw, 1px);
+
+  font-size: clamp(
+    #{$min},
+    #{$min-unitless}rem + #{$max-unitless - $min-unitless} * (100vw - #{$min-vw}) / #{$max-vw-unitless - $min-vw-unitless},
+    #{$max}
+  );
+}
+
+// Wrap content in prefers-reduced-motion: no-preference.
+// Use for all GSAP or CSS animations.
+@mixin motion-safe {
+  @media (prefers-reduced-motion: no-preference) {
+    @content;
+  }
+}
+
+// Truncate text to one line with ellipsis.
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// Aspect ratio box.
+// Usage: @include aspect-ratio(16, 9)
+@mixin aspect-ratio($w, $h) {
+  aspect-ratio: #{$w} / #{$h};
+}

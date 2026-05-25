@@ -1,0 +1,14 @@
+node_modules/
+assets/dist/
+.DS_Store
+*.log
+.env
+.env.*
+vendor/
+languages/*.mo
+!languages/index.php
+*.zip
+.idea/
+.vscode/
+*.swp
+*.swo
